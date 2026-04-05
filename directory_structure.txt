@@ -1,0 +1,27 @@
+icons\
+    icon128.png
+    icon16.png
+    icon48.png
+background.js
+caption-manager.js
+chatgpt-module.js
+core.js
+dom-scanner.js
+dom-utils.js
+export-module.js
+formatting-utils.js
+manifest.json
+notes-module.js
+options.html
+options.js
+panel-ui-components.js
+panel-ui-core.js
+panel-ui-dialogs.js
+panel-ui-renderers.js
+popup.html
+popup.js
+screenshot-module.js
+script-structure-creation.ps1
+state-manager.js
+state-persistence-manager.js
+storage-module.js

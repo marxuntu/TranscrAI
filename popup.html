@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #4f52a5;
+      --accent-soft: rgba(79, 82, 165, 0.12);
+      --ok: #0f7a3a;
+    }
+    body {
+      width: 344px;
+      margin: 0;
+      padding: 12px;
+      font-family: "Bahnschrift", "Trebuchet MS", sans-serif;
+      color: var(--text);
+      font-size: 12px;
+      background: var(--bg);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .brand-subtitle {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.06);
+    }
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #374151;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .status-row:last-child {
+      margin-bottom: 0;
+    }
+    .pill {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10px;
+      background: var(--accent-soft);
+      color: #3730a3;
+    }
+    button.primary {
+      width: 100%;
+      padding: 7px;
+      margin-top: 6px;
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    button.primary:hover {
+      background-color: #5b5fc7;
+    }
+    button.secondary {
+      width: 100%;
+      padding: 7px;
+      margin-top: 6px;
+      background-color: #374151;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    button.secondary:hover {
+      background-color: #4b5563;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 11px;
+      color: #374151;
+      margin-top: 6px;
+    }
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 6px;
+      margin-top: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      background: #ffffff;
+      box-sizing: border-box;
+    }
+    .inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: #374151;
+    }
+    .inline input {
+      margin: 0;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .hint {
+      font-size: 10px;
+      color: #0f7a3a;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .hint.visible {
+      opacity: 1;
+    }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 11px;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .history-search {
+      width: 100%;
+      padding: 6px;
+      margin: 8px 0 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .transcript-list {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    /* Custom scrollbar styling */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(107, 114, 128, 0.4) transparent;
+    }
+    *::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    *::-webkit-scrollbar-track {
+      background: transparent;
+      border-radius: 3px;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: rgba(107, 114, 128, 0.4);
+      border-radius: 3px;
+      transition: background 0.2s;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: rgba(107, 114, 128, 0.6);
+    }
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    .transcript-item {
+      padding: 6px;
+      margin-bottom: 6px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .transcript-title {
+      font-weight: 600;
+    }
+    .transcript-date {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .rec-active {
+      background: #ef4444 !important;
+      animation: recPulse 1.4s ease-in-out infinite;
+    }
+    .loading,
+    .no-transcripts {
+      text-align: center;
+      padding: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <img src="../icons/icon48.png" alt="Logo">
+      <div>
+        <div class="brand-title">TranscrAI</div>
+        <div class="brand-subtitle">Teams meeting assistant</div>
+      </div>
+    </div>
+    <button class="ghost" id="open-options">Settings</button>
+  </div>
+
+  <div class="card">
+    <div class="status-row">
+      <span>Status</span>
+      <span id="status" class="pill">Checking</span>
+    </div>
+    <div class="status-row">
+      <span>Captions</span>
+      <span id="caption-count" title="Caption in UI / Totali in storage">0 / 0</span>
+    </div>
+    <div class="status-row">
+      <span>Panel</span>
+      <span id="panel-state">-</span>
+    </div>
+    <div class="status-row">
+      <span>Recording</span>
+      <span id="recording-state" style="display:inline-flex;align-items:center;gap:4px;">
+        <span id="rec-dot" style="width:7px;height:7px;border-radius:50%;background:#6b7280;display:inline-block;"></span>
+        <span id="rec-label">Off</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Quick actions</div>
+    <div class="grid">
+      <button id="toggleBtn" class="primary">Turn on</button>
+      <button id="minimizeBtn" class="secondary">Collapse panel</button>
+      <button id="saveBtn" class="primary">Save transcript</button>
+      <button id="chatGptBtn" class="secondary">ChatGPT summary</button>
+    </div>
+    <button id="forceExpandBtn" class="secondary" style="width: 100%; margin-top: 6px;">Force expand panel</button>
+    <button id="open-archive" class="ghost" style="width: 100%; margin-top: 8px;">Open archive</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Defaults</div>
+    <label for="default-customer">Default customer</label>
+    <input type="text" id="default-customer" placeholder="Customer name">
+    <label for="default-project">Default project</label>
+    <input type="text" id="default-project" placeholder="Project name">
+    <div class="row">
+      <button id="save-defaults" class="primary" style="flex: 1;">Save defaults</button>
+      <span id="defaults-saved" class="hint">Saved</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Automation</div>
+    <label class="inline">
+      <input type="checkbox" id="auto-activate"> Auto activate on Teams open
+    </label>
+    <label class="inline">
+      <input type="checkbox" id="auto-export-end"> Auto export when meeting ends
+    </label>
+    <label class="inline">
+      <input type="checkbox" id="auto-send-end"> Auto send to API on end
+    </label>
+    <label for="auto-export-format">Auto export format</label>
+    <select id="auto-export-format">
+      <option value="txt" selected>TXT</option>
+      <option value="html">HTML</option>
+      <option value="both">TXT + HTML</option>
+    </select>
+    <label class="inline">
+      <input type="checkbox" id="dock-mode"> Dock panel (auto width)
+    </label>
+    <label for="dock-ratio">Dock width</label>
+    <select id="dock-ratio">
+      <option value="0.25">25% width</option>
+      <option value="0.3">30% width</option>
+      <option value="0.35">35% width</option>
+      <option value="0.4">40% width</option>
+    </select>
+    <div class="row">
+      <button id="save-settings" class="primary" style="flex: 1;">Save settings</button>
+      <span id="settings-saved" class="hint">Saved</span>
+    </div>
+  </div>
+
+  <details id="history-block">
+    <summary>History</summary>
+    <input type="text" class="history-search" id="search-box" placeholder="Search transcripts...">
+    <div class="transcript-list" id="transcript-list">
+      <div class="loading">Loading transcripts...</div>
+    </div>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>

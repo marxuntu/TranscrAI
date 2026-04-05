@@ -1,0 +1,103 @@
+{
+  "manifest_version": 3,
+  "name": "Teams Caption Extractor",
+  "version": "13.0.0",
+  "description": "Estrae e combina le didascalie da Microsoft Teams con salvataggio in cartella OneDrive e integrazione ChatGPT",
+  "options_page": "options.html",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "downloads",
+    "scripting",
+    "tabs",
+    "tabCapture",
+    "desktopCapture",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "*://*.teams.microsoft.com/*",
+    "*://teams.microsoft.com/*",
+    "*://*.teams.live.com/*",
+    "*://teams.live.com/*",
+    "*://*.teams.office.com/*",
+    "*://teams.office.com/*",
+    "*://*.teams.cloud.microsoft/*",
+    "*://teams.cloud.microsoft/*",
+    "*://chat.openai.com/*",
+    "https://openrouter.ai/*",
+    "https://api.openrouter.ai/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "Icons/icon16.png",
+      "48": "Icons/icon48.png",
+      "128": "Icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "Icons/icon16.png",
+    "48": "Icons/icon48.png",
+    "128": "Icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.teams.microsoft.com/*",
+        "*://teams.microsoft.com/*",
+        "*://*.teams.live.com/*",
+        "*://teams.live.com/*",
+        "*://*.teams.office.com/*",
+        "*://teams.office.com/*",
+        "*://*.teams.cloud.microsoft/*",
+        "*://teams.cloud.microsoft/*"
+      ],
+      "js": [
+        "core.js",
+        "dom-utils.js",
+        "formatting-utils.js",
+        "state-manager.js",
+        "dom-scanner.js",
+        "panel-ui-components.js",
+        "panel-ui-renderers.js",
+        "panel-ui-dialogs.js",
+        "panel-ui-core.js",
+        "caption-manager.js",
+        "export-module.js",
+        "screenshot-module.js",
+        "notes-module.js",
+        "chatgpt-module.js",
+        "storage-module.js",
+        "export-ai-core.js",
+        "export-ai-dialog.js",
+        "export-ai-mistral.js",
+        "export-ai-openrouter.js",
+        "export-ai-html.js",
+        "state-persistence-manager.js",
+        "session-backup.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["Icons/*"],
+      "matches": [
+        "*://teams.microsoft.com/*",
+        "*://*.teams.microsoft.com/*",
+        "*://teams.live.com/*",
+        "*://*.teams.live.com/*",
+        "*://teams.office.com/*",
+        "*://*.teams.office.com/*",
+        "*://teams.cloud.microsoft/*",
+        "*://*.teams.cloud.microsoft/*"
+      ]
+    }
+  ]
+}

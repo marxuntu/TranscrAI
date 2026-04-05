@@ -1,0 +1,2 @@
+- [ ] sistemare export PDF
+- [x] quando faccio export TXT, salvare anche gli screenshot (zip con stessa nomenclatura del TXT)

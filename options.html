@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TranscrAI Settings</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0 auto;
+      line-height: 1.5;
+      color: #1f2937;
+      background-color: #f3f4f6;
+      max-width: 920px;
+      padding: 24px;
+    }
+    h1 {
+      color: #4f52a5;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #374151;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 5px;
+      font-size: 16px;
+    }
+    .config-section {
+      background-color: #ffffff;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #374151;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+      color: #111827;
+    }
+    textarea {
+      height: 120px;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #374151;
+    }
+    button {
+      margin-top: 18px;
+      padding: 8px 16px;
+      background-color: #4f52a5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #5b5fc7;
+    }
+    .info {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+    .success {
+      background-color: #e8f5e9;
+      border-left: 4px solid #4caf50;
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 6px;
+      display: none;
+      font-size: 13px;
+      color: #14532d;
+    }
+
+    /* Custom scrollbar styling */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(107, 114, 128, 0.4) transparent;
+    }
+    *::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    *::-webkit-scrollbar-track {
+      background: transparent;
+      border-radius: 3px;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: rgba(107, 114, 128, 0.4);
+      border-radius: 3px;
+      transition: background 0.2s;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: rgba(107, 114, 128, 0.6);
+    }
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+  <h1>TranscrAI Settings</h1>
+
+  <div class="config-section">
+    <h2>General</h2>
+    <label for="defaultCustomer">Default customer</label>
+    <input id="defaultCustomer" placeholder="Customer name" />
+
+    <label for="defaultProject">Default project</label>
+    <input id="defaultProject" placeholder="Project name" />
+
+    <label for="archiveUrl">Archive URL</label>
+    <input id="archiveUrl" placeholder="https://your-archive.vercel.app" />
+
+    <label class="toggle">
+      <input type="checkbox" id="autoActivateOnTeams" />
+      Auto activate when Teams opens
+    </label>
+
+    <label class="toggle">
+      <input type="checkbox" id="autoExportOnEnd" />
+      Auto export when meeting ends
+    </label>
+
+    <label class="toggle">
+      <input type="checkbox" id="autoSendOnEnd" />
+      Auto send to API when meeting ends
+    </label>
+
+    <label for="autoExportFormat">Auto export format</label>
+    <select id="autoExportFormat">
+      <option value="txt">TXT</option>
+      <option value="html">HTML</option>
+      <option value="both">TXT + HTML</option>
+    </select>
+
+    <label class="toggle">
+      <input type="checkbox" id="dockMode" />
+      Dock panel (auto width)
+    </label>
+
+    <label for="dockRatio">Dock width</label>
+    <select id="dockRatio">
+      <option value="0.25">25% width</option>
+      <option value="0.3">30% width</option>
+      <option value="0.35">35% width</option>
+      <option value="0.4">40% width</option>
+    </select>
+  </div>
+
+  <div class="config-section">
+    <h2>Storage Paths</h2>
+    <label for="rawPath">Raw transcripts path</label>
+    <input id="rawPath" placeholder="C:\\Users\\amabi\\OneDrive\\Meetings" />
+    <div class="info">Path used for raw transcripts.</div>
+
+    <label for="processedPath">Processed transcripts path</label>
+    <input id="processedPath" placeholder="C:\\Users\\amabi\\OneDrive\\Project-Knowledge" />
+    <div class="info">Path used for processed transcripts (highlights, todos, notes).</div>
+  </div>
+
+  <div class="config-section">
+    <h2>Local AI</h2>
+    <label for="aiProvider">AI provider</label>
+    <select id="aiProvider">
+      <option value="local">Local server</option>
+      <option value="mistral">Mistral (external API)</option>
+    </select>
+
+    <label for="aiServerUrl">AI server URL</label>
+    <input id="aiServerUrl" placeholder="http://127.0.0.1:8000/ai" />
+    <div class="info">Endpoint that receives meeting data and returns AI output.</div>
+
+    <label for="aiServerToken">AI server token (optional)</label>
+    <input id="aiServerToken" placeholder="Bearer token" />
+  </div>
+
+  <div class="config-section">
+    <h2>ChatGPT Prompts</h2>
+    <label for="changePrompt">Change management prompt</label>
+    <textarea id="changePrompt" placeholder="Use {title}, {transcript}, {highlights}, {todos}."></textarea>
+
+    <label for="projectPrompt">Project management prompt</label>
+    <textarea id="projectPrompt" placeholder="Use {title}, {transcript}, {highlights}, {todos}."></textarea>
+
+    <label for="productPrompt">Product management prompt</label>
+    <textarea id="productPrompt" placeholder="Use {title}, {transcript}, {highlights}, {todos}."></textarea>
+  </div>
+
+  <div id="saveSuccess" class="success">Settings saved successfully.</div>
+
+  <button id="save">Save settings</button>
+
+  <script src="options.js"></script>
+</body>
+</html>
